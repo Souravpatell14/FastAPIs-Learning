@@ -1,5 +1,7 @@
 # FastAPIs-Learning
 
+![FastAPI CI](https://github.com/Souravpatell14/FastAPIs-Learning/actions/workflows/ci.yml/badge.svg)
+
 Hands-on practice repository following **CampusX FastAPI** tutorials — covering FastAPI basics, Pydantic models/validators/computed fields, and an end-to-end **Insurance Premium Category Prediction** ML project served with FastAPI and Streamlit.
 
 ## Repository Structure
@@ -21,6 +23,7 @@ FastAPIs-Learning/
     ├── model.pkl                # Trained ColumnTransformer + RandomForestClassifier pipeline
     ├── app.py                   # FastAPI backend (/predict with Pydantic @computed_field)
     ├── frontend.py              # Streamlit web UI calling the FastAPI backend
+    ├── test_app.py              # Pytest API & feature-engineering tests
     └── requirements.txt         # Project dependencies
 ```
 
@@ -38,6 +41,9 @@ uvicorn app:app --app-dir insurance-ml-api --reload
 
 # 4. Start Streamlit frontend (Terminal 2)
 streamlit run insurance-ml-api/frontend.py
+
+# 5. Run automated tests (same tests run on GitHub Actions CI)
+pytest insurance-ml-api/test_app.py -v
 ```
 
 - **FastAPI Swagger Docs:** `http://127.0.0.1:8000/docs`
