@@ -26,3 +26,35 @@ jobs:
 
       - name: Run API tests
         run: pytest insurance-ml-api/test_app.py -v
+
+  docker-build:
+    needs: test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t insurance-ml-api:ci ./insurance-ml-api
+
+      - name: Smoke test Docker container
+        run: |
+          docker run -d --name api-test -p 8000:8000 insurance-ml-api:ci
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8000/ > /dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8000/ | grep -i "running"
+          curl -fsS -X POST http://127.0.0.1:8000/predict \
+            -H "Content-Type: application/json" \
+            -d '{"age":58,"weight":98,"height":1.7,"income_lpa":20,"smoker":true,"city":"mumbai","occupation":"business_owner"}' \
+            | grep -q "High"
+
+      - name: Container logs and cleanup
+        if: always()
+        run: |
+          docker logs api-test || true
+          docker rm -f api-test || true

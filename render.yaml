@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: insurance-ml-api
+    runtime: docker
+    rootDir: insurance-ml-api
+    plan: free
+    healthCheckPath: /
+    autoDeploy: true

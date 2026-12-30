@@ -17,14 +17,18 @@ FastAPIs-Learning/
 │   ├── 4_computed_field.py
 │   ├── 5_nested_model.py
 │   └── 6_serialization.py
-└── insurance-ml-api/            # End-to-end ML Model Serving (FastAPI + Streamlit)
-    ├── train_model.py           # Generates toy dataset, trains Pipeline & saves model.pkl
-    ├── insurance.csv            # Generated 200-row sample dataset
-    ├── model.pkl                # Trained ColumnTransformer + RandomForestClassifier pipeline
-    ├── app.py                   # FastAPI backend (/predict with Pydantic @computed_field)
-    ├── frontend.py              # Streamlit web UI calling the FastAPI backend
-    ├── test_app.py              # Pytest API & feature-engineering tests
-    └── requirements.txt         # Project dependencies
+├── insurance-ml-api/            # End-to-end ML Model Serving (FastAPI + Streamlit)
+│   ├── train_model.py           # Generates toy dataset, trains Pipeline & saves model.pkl
+│   ├── insurance.csv            # Generated 200-row sample dataset
+│   ├── model.pkl                # Trained ColumnTransformer + RandomForestClassifier pipeline
+│   ├── app.py                   # FastAPI backend (/predict with Pydantic @computed_field)
+│   ├── frontend.py              # Streamlit web UI calling the FastAPI backend
+│   ├── test_app.py              # Pytest API & feature-engineering tests
+│   ├── Dockerfile               # Container config for FastAPI + model.pkl
+│   ├── .dockerignore            # Keeps dev/cache files out of the image
+│   ├── requirements-api.txt     # Lightweight backend-only dependencies for Docker
+│   └── requirements.txt         # Full local dev + UI dependencies
+└── render.yaml                  # Render Blueprint for one-click Docker CD deployment
 ```
 
 ## Run the Insurance Premium ML Project
@@ -48,6 +52,19 @@ pytest insurance-ml-api/test_app.py -v
 
 - **FastAPI Swagger Docs:** `http://127.0.0.1:8000/docs`
 - **Streamlit UI:** `http://localhost:8501`
+
+## Run with Docker
+
+```bash
+docker build -t insurance-ml-api ./insurance-ml-api
+docker run -p 8000:8000 insurance-ml-api
+```
+
+## CI/CD & Cloud Deployment (Render)
+
+- **CI (GitHub Actions):** Every push to `main` runs `pytest` (`test` job) and then builds & smoke-tests the real Docker container (`docker-build` job).
+- **CD (Render):** Connect this repo on [render.com](https://render.com) using **New + → Blueprint** (auto-reads `render.yaml`) or **New + → Web Service** (`Root Directory: insurance-ml-api`, `Runtime: Docker`, `Plan: Free`). Every future push to `main` auto-deploys the updated container.
+- **Optional Streamlit Cloud:** Deploy `insurance-ml-api/frontend.py` and set the `API_URL` secret/env var to `https://<your-render-service>.onrender.com/predict`.
 
 ## API Example (`POST /predict`)
 

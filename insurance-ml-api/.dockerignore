@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+myenv/
+.venv/
+venv/
+.git/
+.github/
+.env
+.env.*
+frontend.py
+test_app.py
+train_model.py
+insurance.csv
+requirements.txt
+Dockerfile
+.dockerignore
