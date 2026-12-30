@@ -4,6 +4,9 @@
 
 Hands-on practice repository following **CampusX FastAPI** tutorials — covering FastAPI basics, Pydantic models/validators/computed fields, and an end-to-end **Insurance Premium Category Prediction** ML project served with FastAPI and Streamlit.
 
+- **Live API:** https://insurance-ml-api-rm6s.onrender.com
+- **Live Swagger Docs:** https://insurance-ml-api-rm6s.onrender.com/docs
+
 ## Repository Structure
 
 ```text
@@ -64,7 +67,7 @@ docker run -p 8000:8000 insurance-ml-api
 
 - **CI (GitHub Actions):** Every push to `main` runs `pytest` (`test` job) and then builds & smoke-tests the real Docker container (`docker-build` job).
 - **CD (Render):** Connect this repo on [render.com](https://render.com) using **New + → Blueprint** (auto-reads `render.yaml`) or **New + → Web Service** (`Root Directory: insurance-ml-api`, `Runtime: Docker`, `Plan: Free`). Every future push to `main` auto-deploys the updated container.
-- **Optional Streamlit Cloud:** Deploy `insurance-ml-api/frontend.py` and set the `API_URL` secret/env var to `https://<your-render-service>.onrender.com/predict`.
+- **Optional Streamlit Cloud:** Deploy `insurance-ml-api/frontend.py` and set the `API_URL` secret/env var to `https://insurance-ml-api-rm6s.onrender.com/predict`.
 
 ## API Example (`POST /predict`)
 
